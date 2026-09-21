@@ -1,0 +1,20 @@
+{
+    "movecloser_localized_media_marker": {
+        "column": {
+            "marker_id": true,
+            "value_id": true,
+            "store_id": true,
+            "is_base": true,
+            "is_small": true,
+            "is_thumbnail": true
+        },
+        "index": {
+            "MOVECLOSER_LOCALIZED_MEDIA_MARKER_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_72F1C4CC701225286198CB0836DC16CB": true,
+            "MOVECLOSER_LOCALIZED_MEDIA_MARKER_VALUE_ID_STORE_ID": true
+        }
+    }
+}

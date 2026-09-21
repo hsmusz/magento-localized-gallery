@@ -1,0 +1,14 @@
+interface ProductInterface {
+    localized_media_gallery: [LocalizedMediaItem!] @doc(description: "Product media gallery resolved for the current store view (locale): only images and videos available in this store, each flagged with its role. Items hidden from the product page in this store view are excluded.") @resolver(class: "MoveCloser\\LocalizedMedia\\Model\\Resolver\\LocalizedMediaGallery")
+}
+
+type LocalizedMediaItem @doc(description: "A media gallery item resolved for the current store view.") {
+    url: String! @doc(description: "Absolute URL of the image file. For video items this is the preview image.")
+    label: String @doc(description: "Image label / alt text.")
+    position: Int @doc(description: "Sort position within the gallery.")
+    is_base: Boolean! @doc(description: "True when this image is the base image in the current store view. Always false for videos.")
+    is_small: Boolean! @doc(description: "True when this image is the small image in the current store view. Always false for videos.")
+    is_thumbnail: Boolean! @doc(description: "True when this image is the thumbnail image in the current store view. Always false for videos.")
+    media_type: String! @doc(description: "Either `image` or `external-video`.")
+    video_content: ProductMediaGalleryEntriesVideoContent @doc(description: "Video details resolved for the current store view; null for images.")
+}

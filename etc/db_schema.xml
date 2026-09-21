@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="movecloser_localized_media_marker" resource="default" engine="innodb"
+           comment="Per-store visibility and role markers for PIM-exported product media">
+        <column xsi:type="int" name="marker_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Marker ID"/>
+        <column xsi:type="int" name="value_id" padding="10" unsigned="true" nullable="false" comment="catalog_product_entity_media_gallery.value_id"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" default="0" comment="Store view id; 0 = all stores"/>
+        <column xsi:type="boolean" name="is_base" nullable="false" default="false" comment="Image is base role in this store"/>
+        <column xsi:type="boolean" name="is_small" nullable="false" default="false" comment="Image is small role in this store"/>
+        <column xsi:type="boolean" name="is_thumbnail" nullable="false" default="false" comment="Image is thumbnail role in this store"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="marker_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MOVECLOSER_LOCMEDIA_VALUE_ID_MG_VALUE_ID"
+                    table="movecloser_localized_media_marker" column="value_id"
+                    referenceTable="catalog_product_entity_media_gallery" referenceColumn="value_id"
+                    onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="MOVECLOSER_LOCMEDIA_VALUE_ID_STORE_ID">
+            <column name="value_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <index referenceId="MOVECLOSER_LOCMEDIA_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+</schema>
