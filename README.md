@@ -22,6 +22,7 @@ images to the global gallery and then posts the markers here.
 | `ProductInterface.localized_media_gallery` | GraphQL field resolved for the current store view. |
 | native `disabled` sync | Markers are mirrored into `catalog_product_entity_media_gallery_value.disabled`, so the exclusion is real in the admin and in native storefront/GraphQL too. |
 | native role sync | Marker roles are mirrored into the per-store `image` / `small_image` / `thumbnail` values, so search, cart, feeds and REST show the store's image too. |
+| removal plugin | `DeleteValidator` no longer blocks removing a marked image for its store-view roles (written by this module); the gallery delete clears them in every store view. |
 | data patches | `StoreScopeImageRoles` sets those three attributes to store-view scope; `BackfillNativeRoles` writes their per-store values from the markers already stored. |
 
 ## Marker semantics

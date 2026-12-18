@@ -3,4 +3,8 @@
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <preference for="MoveCloser\LocalizedMedia\Api\MarkerManagementInterface"
                 type="MoveCloser\LocalizedMedia\Model\MarkerManagement"/>
+    <type name="Magento\Catalog\Model\Product\Gallery\DeleteValidator">
+        <plugin name="movecloser_localized_media_allow_managed_image_removal"
+                type="MoveCloser\LocalizedMedia\Plugin\AllowManagedImageRemoval"/>
+    </type>
 </config>
