@@ -22,7 +22,7 @@ images to the global gallery and then posts the markers here.
 | `ProductInterface.localized_media_gallery` | GraphQL field resolved for the current store view. |
 | native `disabled` sync | Markers are mirrored into `catalog_product_entity_media_gallery_value.disabled`, so the exclusion is real in the admin and in native storefront/GraphQL too. |
 | native role sync | Marker roles are mirrored into the per-store `image` / `small_image` / `thumbnail` values, so search, cart, feeds and REST show the store's image too. |
-| removal plugin | `DeleteValidator` no longer blocks removing a marked image for its store-view roles (written by this module); the gallery delete clears them in every store view. |
+| removal plugin | `DeleteValidator` no longer blocks removing a marked image held only by the store-view roles this module writes; default-scope and other media roles still block it. |
 | data patches | `StoreScopeImageRoles` sets those three attributes to store-view scope; `BackfillNativeRoles` writes their per-store values from the markers already stored. |
 
 ## Marker semantics
@@ -47,8 +47,8 @@ the default-scope value applies. Store values of `image` / `small_image` / `thum
 the exporter posts markers for are therefore owned by this module - a value set by hand in a store
 view is overwritten or removed on the next export, even when the product is left with no markers.
 
-The roles are recomputed only on a marker write (and once by `BackfillNativeRoles`). Hiding an
-image, reordering the gallery or assigning a website in the admin does not update them until the
+The roles are recomputed only on a marker write (and once by `BackfillNativeRoles`). Hiding,
+removing or reordering an image or assigning a website in the admin does not update them until the
 next export of the product.
 
 ## Store scope
