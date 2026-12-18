@@ -21,6 +21,8 @@ images to the global gallery and then posts the markers here.
 | table `movecloser_localized_media_marker` | `(value_id, store_id)` -> `is_base`, `is_small`, `is_thumbnail`. FK to `catalog_product_entity_media_gallery.value_id`, `ON DELETE CASCADE`. |
 | `ProductInterface.localized_media_gallery` | GraphQL field resolved for the current store view. |
 | native `disabled` sync | Markers are mirrored into `catalog_product_entity_media_gallery_value.disabled`, so the exclusion is real in the admin and in native storefront/GraphQL too. |
+| native role sync | Marker roles are mirrored into the per-store `image` / `small_image` / `thumbnail` values, so search, cart, feeds and REST show the store's image too. |
+| data patches | `StoreScopeImageRoles` sets those three attributes to store-view scope; `BackfillNativeRoles` writes their per-store values from the markers already stored. |
 
 ## Marker semantics
 
@@ -34,6 +36,19 @@ For a given `value_id` in a given store view:
 
 Magento's native "Hide from Product Page" flag wins over everything, and is the only
 visibility control for videos - the PIM does not export them, so they carry no markers.
+
+## Native roles
+
+After every marker write, in every store view of the product's websites (never the default scope),
+each role goes to the first `localized_media_gallery` item of that store view whose **marker** flags
+it. Roles of unmarked (manual) images are ignored. With no such item the store value is deleted and
+the default-scope value applies. Store values of `image` / `small_image` / `thumbnail` on a product
+the exporter posts markers for are therefore owned by this module - a value set by hand in a store
+view is overwritten or removed on the next export, even when the product is left with no markers.
+
+The roles are recomputed only on a marker write (and once by `BackfillNativeRoles`). Hiding an
+image, reordering the gallery or assigning a website in the admin does not update them until the
+next export of the product.
 
 ## Store scope
 

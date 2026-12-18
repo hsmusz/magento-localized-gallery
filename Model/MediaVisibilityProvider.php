@@ -37,8 +37,8 @@ class MediaVisibilityProvider
     }
 
     /**
-     * @return list<array{url: string, label: ?string, position: int, is_base: bool, is_small: bool,
-     *                    is_thumbnail: bool, media_type: string, video_content: ?array<string, mixed>}>
+     * @return list<array{url: string, file: string, label: ?string, position: int, is_base: bool, is_small: bool,
+     *                    is_thumbnail: bool, marked: bool, media_type: string, video_content: ?array<string, mixed>}>
      */
     public function getItems(int $productId, int $storeId): array
     {
@@ -102,11 +102,13 @@ class MediaVisibilityProvider
 
             $items[] = [
                 'url'           => $baseMediaUrl . '/catalog/product' . $entry->getFile(),
+                'file'          => (string) $entry->getFile(),
                 'label'         => $entry->getLabel(),
                 'position'      => (int) $entry->getPosition(),
                 'is_base'       => $isBase,
                 'is_small'      => $isSmall,
                 'is_thumbnail'  => $isThumbnail,
+                'marked'        => $marker !== null,
                 'media_type'    => $mediaType,
                 'video_content' => $isVideo ? $this->extractVideoContent($entry) : null,
             ];

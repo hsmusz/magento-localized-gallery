@@ -6,6 +6,7 @@ namespace MoveCloser\LocalizedMedia\Model;
 
 use Magento\Catalog\Api\ProductRepositoryInterface;
 use Magento\Framework\App\ResourceConnection;
+use Magento\Framework\Event\ManagerInterface as EventManager;
 use Magento\Store\Api\StoreRepositoryInterface;
 use MoveCloser\LocalizedMedia\Api\MarkerManagementInterface;
 use Psr\Log\LoggerInterface;
@@ -22,6 +23,8 @@ class MarkerManagement implements MarkerManagementInterface
         private readonly ResourceConnection $resource,
         private readonly StoreRepositoryInterface $storeRepository,
         private readonly LoggerInterface $logger,
+        private readonly NativeRoleWriter $nativeRoleWriter,
+        private readonly EventManager $eventManager,
     ) {
     }
 
@@ -88,6 +91,10 @@ class MarkerManagement implements MarkerManagementInterface
         // so the exclusion is real in the admin and native storefront/GraphQL - not only in
         // localized_media_gallery.
         $this->syncNativeVisibility($connection, $productValueIds, $rows, $scopeStoreIds);
+        $this->nativeRoleWriter->write((int) $product->getId());
+
+        // Direct SQL bypasses the product save, so the page cache is not invalidated otherwise.
+        $this->eventManager->dispatch('clean_cache_by_tags', ['object' => $product]);
 
         return true;
     }
